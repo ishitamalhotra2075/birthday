@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-heading: var(--font-fredoka), "Fredoka", "Quicksand", sans-serif;
+    --font-body: var(--font-quicksand), "Quicksand", sans-serif;
+    --color-soft-pink: #FFD1DC;
+    --color-light-pink: #FFB6C1;
+    --color-blush: #FFF0F5;
+    --color-lavender: #E6E6FA;
+    --color-cream: #FFFDF9;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #FFFDF9;
+    color: #5A4A58;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Custom Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(3deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-28px) rotate(4deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 182, 193, 0.4), 0 0 30px rgba(255, 105, 180, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(255, 182, 193, 0.8), 0 0 50px rgba(255, 105, 180, 0.5);
+  }
+}
+
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.95;
+    filter: drop-shadow(0 -4px 6px rgba(255, 165, 0, 0.8));
+  }
+  25% {
+    transform: scale(1.1, 0.95) rotate(2deg);
+    opacity: 1;
+    filter: drop-shadow(0 -6px 10px rgba(255, 69, 0, 0.9));
+  }
+  50% {
+    transform: scale(0.95, 1.05) rotate(-2deg);
+    opacity: 0.9;
+    filter: drop-shadow(0 -5px 8px rgba(255, 215, 0, 0.95));
+  }
+  75% {
+    transform: scale(1.05, 1) rotate(1deg);
+    opacity: 1;
+    filter: drop-shadow(0 -7px 12px rgba(255, 140, 0, 0.85));
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-40px) scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkleSpin {
+  0% {
+    transform: rotate(0deg) scale(0.8);
+    opacity: 0.6;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(360deg) scale(0.8);
+    opacity: 0.6;
+  }
+}
+
+@keyframes ribbonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s infinite;
+}
+
+.animate-flame {
+  animation: flameFlicker 0.8s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+}
+
+.animate-smoke {
+  animation: smokeRise 1.5s ease-out forwards;
+}
+
+.animate-sparkle {
+  animation: sparkleSpin 3s ease-in-out infinite;
+}
+
+/* Glassmorphism cute utility */
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 2px solid rgba(255, 209, 220, 0.6);
+  box-shadow: 0 12px 32px 0 rgba(255, 182, 193, 0.25);
+}
+
+.glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 40px 0 rgba(255, 105, 180, 0.3);
+  border-color: rgba(255, 182, 193, 0.9);
+}
+
+/* Cute Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF0F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FFB6C1;
+  border-radius: 10px;
+  border: 2px solid #FFF0F5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF69B4;
+}
